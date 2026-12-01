@@ -600,6 +600,18 @@ code{border-radius:3px;color:var(--gold)}
 }
 
 /* ---------- services, work, engagement ---------- */
+.studio-panel{position:relative;justify-self:end;width:100%;max-width:430px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow);align-self:center}
+.sp-head{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);padding-bottom:12px;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.sp-dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 16%,transparent)}
+.sp-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.sp-row>span{font-family:var(--font-mono);font-size:.63rem;letter-spacing:.1em;color:var(--gold);padding-top:2px}
+.sp-row b{font-family:var(--font-display);font-size:.92rem;color:var(--heading)}
+.sp-row small{grid-column:2;font-size:.77rem;line-height:1.55;color:var(--mist)}
+.sp-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;font-size:.76rem;color:var(--mist)}
+.sp-foot a{color:var(--brand);font-weight:700;text-decoration:none}
+.sp-foot a:hover{color:var(--brand-deep)}
+@media(max-width:960px){.studio-panel{justify-self:stretch;max-width:none}}
+
 .services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .service-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px;min-height:200px;display:flex;flex-direction:column;gap:10px;transition:border-color .18s ease,transform .18s ease}
 .service-card:hover{border-color:var(--brand);transform:translateY(-2px)}
