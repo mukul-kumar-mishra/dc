@@ -29,7 +29,7 @@
   <script>if(localStorage.getItem('dc-theme')!=='light')document.documentElement.classList.add('dark');</script>
   <link rel="stylesheet" href="../assets/css/main.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"AuditScan","url":"https://destrocorp.com/brands/auditscan.html","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","description":"Static code audits for folders and git repos, with file-and-line evidence and rescan checks.","publisher":{"@type":"Organization","name":"DestroCorp","url":"https://destrocorp.com/"},"offers":{"@type":"Offer","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://auditscan.sh"}}
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"AuditScan","url":"https://destrocorp.com/brands/auditscan.html","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Windows, Web","description":"Static code audits for folders and git repositories, with file-and-line evidence and a rescan that proves a fix.","publisher":{"@type":"Organization","name":"DestroCorp","url":"https://destrocorp.com/"},"offers":{"@type":"Offer","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://auditscan.sh"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://destrocorp.com/"},{"@type":"ListItem","position":2,"name":"AuditScan","item":"https://destrocorp.com/brands/auditscan.html"}]}
@@ -45,7 +45,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap nav" role="navigation" aria-label="Primary">
   <a class="brandmark" href="../index.html"><img class="logo-dark" src="../assets/img/new-img.png" alt="DestroCorp home" width="190" height="38" /><img class="logo-light" src="../assets/img/logo.svg" alt="DestroCorp home" width="190" height="38" aria-hidden="true" /></a>
-  <button class="iconbtn" id="themeToggle" title="Toggle light/dark theme" aria-label="Toggle theme"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button><button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span><span></span></button><nav class="nav-links" id="primary-nav" aria-label="Sections"><a href="../index.html#brands">Products</a><a href="kirvyn.html">Kirvyn</a><a href="auditscan.html" aria-current="page">AuditScan</a><a href="../index.html#publication">Blog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a class="btn btn-sm" href="https://auditscan.sh" rel="noopener">Open auditscan.sh</a></nav>
+  <button class="iconbtn" id="themeToggle" title="Toggle light/dark theme" aria-label="Toggle theme"><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button><button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span><span></span></button><nav class="nav-links" id="primary-nav" aria-label="Sections"><a href="../index.html#brands">Products</a><a href="auditscan.html" aria-current="page">AuditScan</a><a href="../index.html#trust">Trust</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a class="btn btn-sm" href="https://auditscan.sh" rel="noopener">Open auditscan.sh</a></nav>
 </div></header>
 <main id="main"><div class="wrap">
   <p class="crumb"><a href="../index.html">Home</a> › <a href="../index.html#brands">Products</a> › AuditScan</p>
@@ -56,9 +56,9 @@
       <img src="../assets/img/brands/auditscan-logo.png" alt="AuditScan logo" width="320" loading="lazy" class="brand-hero">
       <h2>How a scan pays off</h2>
       <ul class="check">
-        <li><strong>Point at code, get file:line findings</strong> — a folder or a git URL is enough.<br><small>Scans read code only; nothing is executed.</small></li>
+        <li><strong>Point at code, get file:line findings</strong> - a folder or a git URL is enough.<br><small>Scans are static by default; runtime profiling is opt-in.</small></li>
         <li><strong>Fix what matters first</strong> — each finding explains the issue and cites <code>file:line</code>.<br><small>Covers dead handlers, untested risky functions, and user input reaching shell or SQL.</small></li>
-        <li><strong>Prove the fix with a rescan</strong> — confirm cited lines are clear before you merge.<br><small>Includes a PR merge gate, a compliance overview and a triage board.</small></li>
+        <li><strong>Prove the fix with a rescan</strong> - a Fix-PR rescan confirms the cited findings no longer appear.<br><small>The PR merge gate compares a change with its base and blocks only new confirmed findings.</small></li>
       </ul>
       <div class="notice"><strong>Scope:</strong> AuditScan is static analysis. It does not guarantee code is vulnerability-free and is not a compliance certification. It does not replace manual security review. Liability is capped to fees paid (see <a href="../terms.html">Terms</a>).</div>
       <p style="margin-top:16px"><a class="btn" href="https://auditscan.sh" rel="noopener">Try AuditScan on auditscan.sh →</a>
@@ -68,7 +68,7 @@
       <ul class="meta-list">
         <li><strong>Operator:</strong> DestroCorp (India)</li>
         <li><strong>Sites:</strong> <a href="https://auditscan.sh">auditscan.sh</a></li>
-        <li><strong>Platforms:</strong> Linux, macOS, Windows (CLI) + hosted web</li>
+        <li><strong>Platforms:</strong> Linux and Windows CLI; hosted web</li>
         <li><strong>Pricing:</strong> shown on auditscan.sh before you pay</li>
         <li><strong>Support:</strong> support@destrocorp.com</li>
         <li><strong>Legal:</strong> <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../refunds.html">Refunds</a></li>
@@ -85,11 +85,10 @@
 <footer class="site" role="contentinfo"><div class="wrap foot-grid">
   <div class="foot-brand">
     <a href="../index.html" aria-label="DestroCorp home"><img src="../assets/img/new-img.png" alt="DestroCorp" width="160" height="34" loading="lazy"></a>
-    <p>Kirvyn · AuditScan · Buildopsy. One studio, one support inbox.</p>
+    <p>DestroCorp builds AuditScan and other focused software products.</p>
   </div>
-  <div><h4>DestroCorp</h4><ul><li><a href="../about.html">About us</a></li><li><a href="../contact.html">Contact us</a></li><li><a href="https://forms.gle/A5ELMMrSGKV3499J6" rel="noopener">Contact form</a></li><li><a href="../security.html">Security</a></li><li><a href="../accessibility.html">Accessibility</a></li></ul></div>
-  <div><h4>Products</h4><ul><li><a href="kirvyn.html">Kirvyn</a></li><li><a href="auditscan.html" aria-current="page">AuditScan</a></li></ul></div>
-  <div><h4>Publication</h4><ul><li><a href="https://buildopsy.com" rel="noopener">buildopsy.com</a></li></ul></div>
+  <div><h4>DestroCorp</h4><ul><li><a href="../about.html">About us</a></li><li><a href="../contact.html">Contact us</a></li><li><a href="../security.html">Security</a></li><li><a href="../accessibility.html">Accessibility</a></li></ul></div>
+  <div><h4>Products</h4><ul><li><a href="auditscan.html" aria-current="page">AuditScan</a></li></ul></div>
   <div><h4>Legal</h4><ul><li><a href="../privacy.html">Privacy Policy</a></li><li><a href="../terms.html">Terms &amp; Conditions</a></li><li><a href="../refunds.html">Refund &amp; Cancellation</a></li><li><a href="../shipping.html">Shipping Policy</a></li><li><a href="../cookies.html">Cookie Policy</a></li><li><a href="#" data-open-consent>Cookie settings</a></li><li><a href="../contact.html#dsr">Exercise data rights</a></li></ul></div>
 
 </div><div class="foot-base"><div class="wrap"><p>© <span data-year>2026</span> DestroCorp. All rights reserved.</p><nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../cookies.html">Cookies</a><a href="../contact.html">Contact</a></nav></div></div></footer>

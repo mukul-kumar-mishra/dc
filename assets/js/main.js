@@ -1,4 +1,4 @@
-/* DestroCorp — same interaction pattern as buildopsy.com:
+/* DestroCorp - shared interaction pattern for the static site:
    dark default + light opt-in toggle, mobile nav, consent manager.
    First-party only. Inline SVG icons (no icon CDN). */
 (function () {
@@ -63,7 +63,7 @@
       syncThemeIcons();
     });
 
-    /* mobile nav — supports both buildopsy (.topnav) and legacy (#primary-nav) markup */
+    /* mobile nav - supports both .topnav and the product-page #primary-nav markup */
     function wireNav(toggleSel, navSel) {
       var toggle = document.querySelector(toggleSel), nav = document.querySelector(navSel);
       if (!toggle || !nav) return;
