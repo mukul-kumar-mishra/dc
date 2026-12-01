@@ -1,1 +1,18 @@
-{"name":"DestroCorp","short_name":"DestroCorp","description":"Independent software studio. AuditScan is the current product.","start_url":"/","display":"standalone","background_color":"#12130f","theme_color":"#12130f","icons":[{"src":"/assets/img/logo-512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "DestroCorp",
+  "short_name": "DestroCorp",
+  "description": "Product engineering and security studio in India. Web products, code audits, cloud, AI integration and technical due diligence.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07141b",
+  "theme_color": "#07141b",
+  "icons": [
+    {
+      "src": "/assets/img/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
