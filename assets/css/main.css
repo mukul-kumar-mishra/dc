@@ -514,7 +514,7 @@ details.faq summary{font-size:.88rem}
 .final::before{background:radial-gradient(460px 200px at 50% 0%,var(--gold-soft),transparent 74%)}
 .final h2{font-size:clamp(2rem,4.5vw,3.5rem)}
 .footer,footer.site{margin-top:80px;border-color:var(--line);background:var(--card-muted)}
-.foot-grid{grid-template-columns:1.45fr 1fr .8fr .9fr 1.1fr;gap:22px;padding-top:28px}
+.foot-grid{grid-template-columns:1.45fr 1fr .9fr 1.1fr;gap:22px;padding-top:28px}
 .foot-brand img{border-radius:4px}
 footer.site h4,.footer h4{color:var(--gold);font-size:.64rem}
 .foot-base{border-color:var(--line)}
