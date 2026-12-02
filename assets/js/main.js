@@ -175,19 +175,7 @@
       els.forEach(function (el) { el.classList.add("in"); });
     }
 
-    /* contact form -> mailto composer (no backend, nothing stored) */
-    var f = document.getElementById("dsr-form");
-    if (f) f.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var fd = new FormData(f);
-      var subject = encodeURIComponent("DSR request [" + (fd.get("right") || "general") + "] — destrocorp.com");
-      var body = encodeURIComponent(
-        "Hello DestroCorp,\n\nI am exercising my data right.\n\nRight: " + (fd.get("right") || "") +
-        "\nName: " + (fd.get("name") || "") + "\nEmail: " + (fd.get("email") || "") +
-        "\nJurisdiction: " + (fd.get("region") || "") + "\nDetails:\n" + (fd.get("details") || "") +
-        "\n\n— sent from destrocorp.com (opens in my email app; nothing was stored on the site)");
-      window.location.href = "mailto:grievance@destrocorp.com?subject=" + subject + "&body=" + body;
-    });
+    /* Contact routes through the Google Form; no mailto. */
   });
   window.DestroConsent = { current: current, decide: decide };
 })();

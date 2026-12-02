@@ -620,8 +620,11 @@ code{border-radius:3px;color:var(--gold)}
 .work-card h3{font-size:1.35rem;margin:0}
 .work-card p{color:var(--mist);margin:0;font-size:.92rem}
 .work-logo{height:34px;width:auto;display:block;margin:0;align-self:flex-start}
-.product-logo{display:inline-block;margin:0 0 18px}
-.product-logo img{height:56px;width:auto;display:block}
+.product-logo{display:none}
+.brand-hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(260px,.82fr);gap:48px;align-items:center}
+.brand-hero-art{display:flex;align-items:center;justify-content:center;min-height:320px;padding:36px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--shadow)}
+.brand-hero-art img{width:min(100%,420px);height:auto;display:block}
+@media(max-width:960px){.brand-hero-grid{grid-template-columns:1fr;gap:28px}.brand-hero-art{min-height:180px;padding:24px}.brand-hero-art img{width:min(100%,300px)}}
 .work-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
 .sample-links{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .sample-links a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card-muted);color:var(--paper);text-decoration:none;font-size:.88rem}
@@ -637,3 +640,16 @@ code{border-radius:3px;color:var(--gold)}
 @media(max-width:620px){.services-grid{grid-template-columns:1fr}}
 
 
+
+/* ---------- about layout ---------- */
+.about-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:52px;align-items:start;padding-top:26px}
+.about-main{max-width:70ch}
+.about-side{display:grid;gap:16px;position:sticky;top:96px}
+.about-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.about-card h2{font-size:1.05rem;margin:0 0 10px}
+.about-card p{font-size:.88rem;color:var(--mist);margin:0 0 10px}
+.about-card .meta-list li{display:flex;flex-direction:column;gap:2px}
+.about-card .meta-list strong{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.about-card .btn{width:100%;margin-top:14px}
+.about-small{font-size:.78rem;color:var(--mist)}
+@media(max-width:960px){.about-layout{grid-template-columns:1fr;gap:28px}.about-side{position:static}}
