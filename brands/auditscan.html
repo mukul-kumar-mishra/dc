@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="../assets/img/logo-512.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <script>if(localStorage.getItem('dc-theme')!=='light')document.documentElement.classList.add('dark');</script>
-  <link rel="stylesheet" href="../assets/css/main.css?v=20261201b">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261202d">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"AuditScan","url":"https://destrocorp.com/brands/auditscan.html","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Windows, Web","description":"Static code audits for folders and git repositories, with file-and-line evidence, a delta-only PR gate and an offline-verifiable certificate.","publisher":{"@type":"Organization","name":"DestroCorp","url":"https://destrocorp.com/"},"offers":{"@type":"Offer","priceCurrency":"INR","availability":"https://schema.org/InStock","url":"https://auditscan.sh"}}
   </script>
@@ -52,6 +52,9 @@
   <section class="hero-xl" style="padding-bottom:24px">
     <div class="wrap">
       <p class="crumb" style="margin-bottom:18px"><a href="/">Home</a> › <a href="/#work">Work</a> › AuditScan</p>
+      <a class="product-logo" href="https://auditscan.sh" rel="noopener" aria-label="AuditScan">
+        <img src="../assets/img/brands/auditscan-logo.png?v=logo-20261104" alt="AuditScan" width="671" height="120">
+      </a>
       <p class="hero-kicker" style="max-width:none">Product by DestroCorp - live</p>
       <h1>Find the risky lines.<br><span class="hero-emphasis">Prove the fix.</span></h1>
       <p class="hero-sub">Point AuditScan at a folder or a git repository. Every finding cites the exact file and line and shows the path that produced it. A PR gate blocks only new confirmed defects; a Fix-PR rescan proves the fix before it merges.</p>
@@ -70,6 +73,8 @@
       <article class="service-card"><span class="no">02</span><h3>Secrets and crypto</h3><p>Credentials in source or git history, weak hashes, disabled TLS checks and key sizes below the safe line.</p><div class="tags"><span>Secrets</span><span>TLS</span><span>Hashing</span></div></article>
       <article class="service-card"><span class="no">03</span><h3>Dependencies</h3><p>Known advisories mapped to the manifest and the code that actually uses the package. No silent "0 issues" when a manifest is unresolved.</p><div class="tags"><span>SCA</span><span>VEX</span><span>SBOM</span></div></article>
       <article class="service-card"><span class="no">04</span><h3>Reachability and dead code</h3><p>Unreachable services, unused exports in files nothing imports, and resources acquired without a release.</p><div class="tags"><span>Dead code</span><span>Resources</span></div></article>
+      <article class="service-card"><span class="no">05</span><h3>Configuration and infrastructure</h3><p>Dockerfiles, Kubernetes, Compose, Terraform and environment files. Privileged containers, public exposure and missing limits are called out with the file that set them.</p><div class="tags"><span>Docker</span><span>Kubernetes</span><span>Terraform</span></div></article>
+      <article class="service-card"><span class="no">06</span><h3>Licences and SBOM</h3><p>An SPDX inventory with the obligations that matter: copyleft in a distributed binary, a missing notice, or a transitive licence conflict. VEX decisions stay attached to the advisory.</p><div class="tags"><span>SPDX</span><span>SBOM</span><span>VEX</span></div></article>
     </div>
   </section>
 

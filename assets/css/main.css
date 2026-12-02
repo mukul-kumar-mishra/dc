@@ -1,15 +1,11 @@
-﻿/* Self-hosted type (v4): same families as before, zero external requests.
-   No local() sources on purpose â€” a mislabeled locally-installed font
-   must never override the real files. */
+/* Self-hosted type (v4): Sora display and Montserrat body everywhere.
+   No serif family and no local() sources: a mislabeled locally-installed
+   font must never override the real files. */
 @font-face{font-family:"Sora";font-style:normal;font-weight:400 800;font-display:swap;src:url("../fonts/v4/sora-400.woff2") format("woff2")}
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:400 700;font-display:swap;src:url("../fonts/v4/montserrat-400.woff2") format("woff2")}
-@font-face{font-family:"Libre Baskerville";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/v4/baskerville-400.woff2") format("woff2")}
-@font-face{font-family:"Libre Baskerville";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/v4/baskerville-700.woff2") format("woff2")}
-@font-face{font-family:"Libre Baskerville";font-style:italic;font-weight:400;font-display:swap;src:url("../fonts/v4/baskerville-italic-400.woff2") format("woff2")}
 /* ============================================================
    DestroCorp studio edition.
-   Fonts (per owner): Sora display / Montserrat body /
-   Libre Baskerville serif / system mono.
+   Fonts (per owner): Sora display / Montserrat body / system mono.
    Coloring: cool paper, deep marine ink, teal, steel and a coral note.
    Zero JS deps; subpage legacy classes aliased so every
    page inherits the system.
@@ -17,7 +13,6 @@
 :root{
   --font-display:"Sora",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --font-body:"Montserrat",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --font-serif:"Libre Baskerville",Georgia,"Times New Roman",serif;
   --font-mono:ui-monospace,"SFMono-Regular","Cascadia Code",Consolas,monospace;
    /* light (opt-in): cool paper, deep marine ink, teal and steel accents */
    --ink:#eef4f7;
@@ -128,7 +123,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .finding:last-child{border-bottom:0}
 .sev{font-family:var(--font-mono);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .sev.high{color:var(--brand)}.sev.med{color:var(--gold)}.sev.ok{color:var(--brand)}
-.sev.ok::before{content:"âœ“ "}
+.sev.ok::before{content:"\2713 "}
 .finding .t{color:var(--heading);font-weight:700;font-family:var(--font-display);font-size:.88rem}
 .finding .loc{font-family:var(--font-mono);font-size:.75rem;color:var(--mist)}
 .finding .d{color:var(--mist);font-size:.83rem;margin-top:2px}
@@ -198,7 +193,7 @@ details.faq{background:var(--card);border:1px solid var(--line);border-radius:12
 details.faq summary{cursor:pointer;font-weight:700;font-family:var(--font-display);color:var(--heading);font-size:.95rem;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
 details.faq summary::-webkit-details-marker{display:none}
 details.faq summary::after{content:"+";color:var(--brand);font-size:1.3rem;font-weight:400;flex-shrink:0}
-details.faq[open] summary::after{content:"â€“"}
+details.faq[open] summary::after{content:"-"}
 details.faq p{color:var(--mist);font-size:.9rem;margin-bottom:0}
 
 /* ---------- final CTA ---------- */
@@ -263,7 +258,7 @@ p.sec-sub{font-size:.98rem;margin:0 0 1.4rem}
 .split{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
 .check{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .check li{font-size:.88rem;color:var(--mist);padding-left:22px;position:relative}
-.check li::before{content:"â€º";position:absolute;left:4px;top:0;color:var(--brand);font-weight:700}
+.check li::before{content:"\2022";position:absolute;left:4px;top:0;color:var(--brand);font-weight:700}
 .check strong{color:var(--heading)}
 .check small{color:var(--mist)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -283,9 +278,9 @@ table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:560px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--paper)}
 th{background:var(--card-muted);color:var(--brand);font-family:var(--font-display);font-size:.76rem}
 tr:last-child td{border-bottom:0}
-.prose{font-family:var(--font-serif);color:var(--paper);font-size:1.02rem;line-height:1.8;max-width:62ch;min-width:0}
-.prose h2{font-family:var(--font-serif);font-size:1.4rem;color:var(--heading);margin:2rem 0 .75rem}
-.prose h3{font-family:var(--font-serif);font-size:1.12rem;color:var(--gold);margin:1.6rem 0 .6rem}
+.prose{font-family:var(--font-body);color:var(--paper);font-size:1.02rem;line-height:1.8;max-width:62ch;min-width:0}
+.prose h2{font-family:var(--font-display);font-size:1.4rem;color:var(--heading);margin:2rem 0 .75rem}
+.prose h3{font-family:var(--font-display);font-size:1.12rem;color:var(--gold);margin:1.6rem 0 .6rem}
 .prose p{margin:0 0 1.1em}
 .prose ul{margin:0 0 1.1em;padding-left:1.4em}
 .prose li{margin:.35em 0}
@@ -327,8 +322,8 @@ h1.page-title{font-weight:800;letter-spacing:-.02em;font-size:clamp(1.9rem,4.5vw
 
 /* ---------- font discipline: every voice pinned to one stack ----------
    Display (Sora): headings, nav, buttons, numerals.
-   Body (Montserrat): all prose â€” nothing inherits by accident.
-   Serif (Baskerville): italic accents + long-form prose only.
+   Body (Montserrat): all prose - nothing inherits by accident.
+   Body and prose share Montserrat; italics use the same stack.
    Mono: kickers, captions, evidence, meta. */
 .topnav a,.nav-links a{font-family:var(--font-display)}
 .hero-sub,.chapter-body>p,.spec-table .row span,.j-card p,.index-list span,
@@ -345,12 +340,12 @@ footer.site li,.ledger-row,.finding .d,.exhibit-foot,.hero-index div,
 @keyframes hb-pulse{0%,100%{opacity:1}50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.hero-banner .hb-live{animation:none}}
 
-/* (removed: dead tab-console rules â€” banner is SVG now) */
+/* (removed: dead tab-console rules - banner is SVG now) */
 
 /* ---------- font discipline: every voice pinned to one stack ----------
    Display (Sora): headings, nav, buttons, numerals.
-   Body (Montserrat): all prose â€” nothing inherits by accident.
-   Serif (Baskerville): italic accents + long-form prose only.
+   Body (Montserrat): all prose - nothing inherits by accident.
+   Body and prose share Montserrat; italics use the same stack.
    Mono: kickers, captions, evidence, meta. */
 .topnav a,.nav-links a{font-family:var(--font-display)}
 .hero-sub,.chapter-body>p,.spec-table .row span,.j-card p,.index-list span,
@@ -624,6 +619,9 @@ code{border-radius:3px;color:var(--gold)}
 .work-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px}
 .work-card h3{font-size:1.35rem;margin:0}
 .work-card p{color:var(--mist);margin:0;font-size:.92rem}
+.work-logo{height:34px;width:auto;display:block;margin:0;align-self:flex-start}
+.product-logo{display:inline-block;margin:0 0 18px}
+.product-logo img{height:56px;width:auto;display:block}
 .work-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
 .sample-links{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .sample-links a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card-muted);color:var(--paper);text-decoration:none;font-size:.88rem}
