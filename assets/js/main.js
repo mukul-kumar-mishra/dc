@@ -17,11 +17,43 @@
 
   /* ---- Consent manager (unchanged behaviour) ---- */
   var KEY = "destrocorp-consent-v1";
+  var COOKIE = "destrocorp_consent_v1";
+  var COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+
+  function readCookie(name) {
+    var prefix = name + "=";
+    var parts = String(document.cookie || "").split(";");
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i].replace(/^\s+/, "");
+      if (part.indexOf(prefix) === 0) {
+        try { return decodeURIComponent(part.slice(prefix.length)); } catch (e) { return ""; }
+      }
+    }
+    return "";
+  }
+
+  function writeCookie(name, value) {
+    var host = location.hostname || "";
+    var domain = (host === "destrocorp.com" || host.slice(-14) === ".destrocorp.com")
+      ? "; Domain=.destrocorp.com" : "";
+    document.cookie = name + "=" + encodeURIComponent(value) +
+      "; Path=/; Max-Age=" + COOKIE_MAX_AGE + "; SameSite=Lax" + domain +
+      (location.protocol === "https:" ? "; Secure" : "");
+  }
+
   function read() {
-    try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; }
+    try {
+      var stored = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (stored && typeof stored === "object") return stored;
+    } catch (e) { /* storage blocked; fall through to the cookie */ }
+    var raw = readCookie(COOKIE);
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
   }
   function write(v) {
-    try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private mode */ }
+    var text = JSON.stringify(v);
+    try { localStorage.setItem(KEY, text); } catch (e) { /* private mode */ }
+    try { writeCookie(COOKIE, text); } catch (e) { /* cookies blocked */ }
   }
   var dnt = (navigator.doNotTrack === "1" || window.doNotTrack === "1" ||
              navigator.globalPrivacyControl === true);
