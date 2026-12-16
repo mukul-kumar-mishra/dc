@@ -8,7 +8,7 @@ website/
   refunds.html  shipping.html  cookies.html  security.html  accessibility.html
   404.html  robots.txt  sitemap.xml  manifest.webmanifest
   brands/auditscan.html
-  assets/css/main.css  assets/js/main.js  assets/img/logo.svg, logo-512.png, og-cover.png
+  assets/css/main.css  assets/js/main.js  assets/img/favicon.svg, logo.svg, logo-512.png, og-cover.png
   assets/img/brands/auditscan-*.png
 
 ## Before go-live
@@ -20,7 +20,7 @@ website/
 4. Verify: https, HSTS, no mixed content, 404 returns 404 status.
 
 ## Theme
-- Cool paper light theme with deep marine ink, teal and coral accents; dark theme by default, stored locally.
+- Deep marine dark theme with magenta and mint accents, using self-hosted Sora, Montserrat and Baskerville italic; light paper theme is an explicit opt-in, stored locally.
 
 ## Caddy snippet (add to existing Caddyfile)
 destrocorp.com, www.destrocorp.com {

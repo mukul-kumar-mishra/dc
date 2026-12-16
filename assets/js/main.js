@@ -1,6 +1,6 @@
-/* DestroCorp - shared interaction pattern for the static site:
-   dark default + light opt-in toggle, mobile nav, consent manager.
-   First-party only. Inline SVG icons (no icon CDN). */
+/* DestroCorp - shared interaction for the static site:
+   dark default + light opt-in toggle, mobile nav, consent manager and
+   in-page policy contents. First-party only. Inline SVG icons (no icon CDN). */
 (function () {
   "use strict";
 
@@ -12,7 +12,13 @@
     document.querySelectorAll(".ic-sun").forEach(function (el) { el.style.display = dark ? "none" : ""; });
     document.querySelectorAll(".ic-moon").forEach(function (el) { el.style.display = dark ? "" : "none"; });
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#12130f" : "#f2eee4");
+    if (meta) meta.setAttribute("content", dark ? "#071018" : "#f4f1e9");
+    var btn = document.getElementById("themeToggle");
+    if (btn) {
+      var label = dark ? "Switch to light theme" : "Switch to dark theme";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    }
   }
 
   /* ---- Consent manager (unchanged behaviour) ---- */
@@ -85,6 +91,66 @@
     applyBanner();
   }
 
+  /* ---- In-page table of contents for policy pages (progressive) ---- */
+  function buildDocToc() {
+    var toc = document.getElementById("docToc");
+    var doc = document.querySelector(".legal-doc");
+    if (!toc || !doc) return;
+    var headings = doc.querySelectorAll("h2");
+    if (!headings.length) {
+      var card = toc.closest(".doc-toc-card");
+      if (card) card.hidden = true;
+      return;
+    }
+    var links = [];
+    headings.forEach(function (h, index) {
+      if (!h.id) {
+        var base = (h.textContent || "section").toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        if (!base) base = "section";
+        var id = base, n = 2;
+        while (document.getElementById(id)) { id = base + "-" + n; n++; }
+        h.id = id;
+      }
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent.replace(/\s+/g, " ").trim();
+      li.appendChild(a);
+      toc.appendChild(li);
+      links.push(a);
+    });
+
+    function setActive(id) {
+      links.forEach(function (a) {
+        var on = a.getAttribute("href") === "#" + id;
+        a.classList.toggle("is-active", on);
+        if (on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      var seen = {};
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) seen[entry.target.id] = true;
+        });
+        var currentId = null;
+        headings.forEach(function (h) {
+          var rect = h.getBoundingClientRect();
+          if (rect.top <= 140) currentId = h.id;
+        });
+        if (!currentId) {
+          for (var i = 0; i < headings.length; i++) {
+            if (seen[headings[i].id]) { currentId = headings[i].id; break; }
+          }
+        }
+        if (currentId) setActive(currentId);
+      }, { rootMargin: "-90px 0px -70% 0px", threshold: 0 });
+      headings.forEach(function (h) { spy.observe(h); });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     /* theme */
     syncThemeIcons();
@@ -95,22 +161,46 @@
       syncThemeIcons();
     });
 
+    /* header state on scroll */
+    var header = document.querySelector(".site-header");
+    if (header) {
+      var onScroll = function () {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+
     /* mobile nav - supports both .topnav and the product-page #primary-nav markup */
     function wireNav(toggleSel, navSel) {
       var toggle = document.querySelector(toggleSel), nav = document.querySelector(navSel);
       if (!toggle || !nav) return;
-      toggle.addEventListener("click", function () {
-        var open = nav.classList.toggle("open");
+      function setOpen(open, returnFocus) {
+        nav.classList.toggle("open", open);
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        var label = open ? "Close menu" : "Open menu";
+        toggle.setAttribute("aria-label", label);
+        toggle.setAttribute("title", label);
+        if (!open && returnFocus) toggle.focus();
+      }
+      toggle.setAttribute("aria-label", "Open menu");
+      toggle.setAttribute("title", "Open menu");
+      toggle.addEventListener("click", function () {
+        setOpen(!nav.classList.contains("open"));
       });
       nav.addEventListener("click", function (e) {
-        if (e.target.closest("a")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+        if (e.target.closest("a")) setOpen(false);
       });
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); toggle.focus(); }
+        if (e.key === "Escape" && nav.classList.contains("open")) setOpen(false, true);
+      });
+      document.addEventListener("click", function (e) {
+        if (!nav.classList.contains("open")) return;
+        if (e.target.closest(toggleSel) || e.target.closest(navSel)) return;
+        setOpen(false);
       });
       window.addEventListener("resize", function () {
-        if (window.innerWidth > 760 && nav.classList.contains("open")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+        if (window.innerWidth > 980 && nav.classList.contains("open")) setOpen(false);
       });
     }
     wireNav("#navToggle", "#topnav");
@@ -131,15 +221,23 @@
       el.addEventListener("click", function (ev) {
         ev.preventDefault();
         var box = document.getElementById("consent");
-        if (box) { box.classList.add("show"); box.scrollIntoView({ block: "nearest" }); }
+        if (box) {
+          box.classList.add("show");
+          box.setAttribute("tabindex", "-1");
+          box.focus({ preventScroll: true });
+          box.scrollIntoView({ block: "nearest" });
+        }
       });
     });
     document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+    /* policy pages: build contents list from headings */
+    buildDocToc();
+
     /* Respect reduced motion for animated counters. */
     var prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-    /* count-up stats */
+    /* count-up stats (kept for compatibility with older markup) */
     function countUp(el) {
       var target = parseInt(el.getAttribute("data-count"), 10);
       var suffix = el.getAttribute("data-suffix") || "";
@@ -162,20 +260,9 @@
       counters.forEach(function (el) { cio.observe(el); });
     }
 
-    /* subtle reveal */
+    /* reveal hook (no content is hidden by CSS; kept for older markup) */
     var els = document.querySelectorAll(".reveal");
-    if ("IntersectionObserver" in window && els.length) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-        });
-      }, { threshold: 0.1 });
-      els.forEach(function (el) { io.observe(el); });
-    } else {
-      els.forEach(function (el) { el.classList.add("in"); });
-    }
-
-    /* Contact routes through the Google Form; no mailto. */
+    if (els.length) els.forEach(function (el) { el.classList.add("in"); });
   });
   window.DestroConsent = { current: current, decide: decide };
 })();
